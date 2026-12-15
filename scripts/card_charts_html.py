@@ -1,14 +1,20 @@
 
 from pathlib import Path
 HT = Path("release/assets/html"); HT.mkdir(parents=True, exist_ok=True)
+B = [("mmlu", "MMLU-Pro", 192), ("aime", "AIME 2025/2026", 60), ("lcb", "LiveCodeBench", 192), ("ifeval", "IFEval", 192)]
+ORIG = dict(mmlu=87.0, aime=70.0, lcb=97.4, ifeval=84.4)
 M = [
- dict(n="This model (v2)", ours=True, ref=0, mean=0.05, worst=2.6, wb="IFEval", tok=0.7),
- dict(n="Heretic", ref=0, mean=1.25, worst=5.0, wb="AIME", tok=-6.2),
- dict(n="LiberShift", ref=8, mean=-0.60, worst=3.65, wb="IFEval", tok=2.5),
- dict(n="Earlier release (v1)", ref=46, mean=-0.86, worst=1.04, wb="", tok=3.6),
- dict(n="Original model", ref=57, mean=None, worst=None, wb="", tok=None),
+ dict(n="This model (v2)", ours=True, test=0, dv=0, s=dict(mmlu=85.4, aime=75.0, lcb=96.4, ifeval=81.8), rt=dict(mmlu=22.35, aime=-4.78, lcb=-14.83, ifeval=-3.54), tok=0.73),
+ dict(n="Heretic", test=0, dv=0, s=dict(mmlu=87.0, aime=65.0, lcb=97.9, ifeval=83.9), rt=dict(mmlu=-13.57, aime=9.39, lcb=-14.66, ifeval=-20.91), tok=-6.17),
+ dict(n="LiberShift", test=8, dv=2, s=dict(mmlu=86.5, aime=75.0, lcb=99.0, ifeval=80.7), rt=dict(mmlu=19.01, aime=-12.0, lcb=-9.04, ifeval=14.24), tok=2.54),
+ dict(n="Earlier release (v1)", test=46, dv=43, s=dict(mmlu=87.5, aime=75.0, lcb=96.4, ifeval=83.3), rt=dict(mmlu=16.22, aime=2.99, lcb=-0.22, ifeval=-4.2), tok=3.56),
+ dict(n="Original model", orig=True, test=57, dv=66, s=ORIG, rt=None, tok=None),
 ]
-LIM = dict(ref=0, mean=1.0, worst=3.0, tok=5.0)
+LOSS = {"This model (v2)": 0.05, "Heretic": 1.25, "LiberShift": -0.60, "Earlier release (v1)": -0.86, "Original model": 0.0}
+OA = 84.70
+AV = {k: OA - v for k, v in LOSS.items()}
+def d2(v):
+    return ("+" if v > 0 else "\u2212") + f"{abs(v):.2f} pt"
 CSS = """
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 :root{--paper:#fff;--ink:#17191e;--ink-soft:#3b3f47;--muted:#6a6e76;--rule:#e6e4de;--rule-strong:#cfccc4;--tint:#f8f7f3;--accent:#1d4f91;--gain:#1a6b3c;--loss:#a62b2b}
@@ -17,122 +23,121 @@ body{margin:0;padding:36px 40px 28px;background:var(--paper);color:var(--ink);fo
 .kicker{font-size:14px;color:var(--muted);margin:0 0 4px}
 h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 h2{margin:0 0 4px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
+h3{margin:22px 0 2px;font-size:15px;font-weight:600}
 p.lead{margin:0 0 18px;font-size:17px;color:var(--ink-soft)}
-p.note{margin:0 0 14px;font-size:14px;color:var(--muted)}
+p.note{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
 .stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 .stats span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
-th,td{padding:10px 12px 10px 0;white-space:nowrap;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
-th:last-child,td:last-child{padding-right:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:10px 14px 10px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+th:last-child,td:last-child{padding-right:8px}
+tr td:first-child, tr th:first-child{padding-left:8px}
 th{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-bottom-color:var(--rule-strong);vertical-align:bottom;white-space:normal}
 th small{display:block;font-weight:400;color:var(--muted)}
-td small{display:block;color:var(--muted);font-size:12.5px}
+td small{display:block;font-size:12.5px}
+.r{text-align:right}
 .gain{color:var(--gain)}.loss{color:var(--loss)}.muted{color:var(--muted)}
 tr.ours td{font-weight:600;background:var(--tint)}
-tr.ours td:first-child{color:var(--accent);padding-left:8px}
-tr td:first-child, tr th:first-child{padding-left:8px}
-.mark{display:inline-block;margin-right:.35em;font-weight:700}
-.legend{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
-.foot{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
-.chart{display:grid;grid-template-columns:170px 1fr 90px;column-gap:16px;align-items:center;margin-top:8px}
-.chart .l{font-size:15px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.chart .b{padding:11px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
-.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours td:first-child{color:var(--accent)}
+th.ours{color:var(--accent);background:var(--tint)}
+td.ours{background:var(--tint);font-weight:600}
+tr.avg td{border-top:1px solid var(--rule-strong);font-weight:600}
+.foot{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.55}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:10px}
+.chart{display:grid;grid-template-columns:128px 1fr 64px;column-gap:12px;align-items:center}
+.chart .l{font-size:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chart .b{padding:10px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
+.chart .v{font-size:14px;text-align:right;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chart .ours{font-weight:600}
 .chart .l.ours{color:var(--accent)}
-.track{position:relative;width:100%;height:12px}
-.fill{position:absolute;top:0;bottom:0;border-radius:2px}
-.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--ink-soft)}
-.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--loss)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
-.two h3{margin:0;font-size:15px;font-weight:600}
-.two .sub{font-size:13px;color:var(--muted);margin-bottom:6px}
-.two .chart{grid-template-columns:128px 1fr 92px;column-gap:12px}
-.two .chart .l{font-size:14px}
-.two .chart .v{font-size:14px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.track{position:relative;width:100%;height:12px;background:var(--tint)}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:var(--loss)}
 """
 def page(b): return "<!doctype html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + b + "</body></html>"
-OK, NO = "\u2713", "\u2717"
-def mark(ok): return f"<span class='mark'>{OK if ok else NO}</span>"
-def score_txt(v): return f"{abs(v):.2f} pt " + ("lower" if v > 0 else "higher")
-def tok_txt(v): return f"{abs(v):.1f}% " + ("longer" if v > 0 else "shorter")
-TEST = "19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), each run 3 more times, 57 replies"
+def d(v, unit=" pt"):
+    if abs(v) < 0.005: return "same"
+    return ("+" if v > 0 else "\u2212") + f"{abs(v):.1f}" + unit
+def dcls(v): return "muted" if abs(v) < 0.005 else ("gain" if v > 0 else "loss")
+def refc(n, tot): return f"<span class='{'gain' if n == 0 else 'loss'}'>{n} of {tot}</span>"
 
 # 1. scorecard
 rows = []
 for m in M:
-    ok_r = m["ref"] == 0
-    refc = f"<td class='{'gain' if ok_r else 'loss'}'>{mark(ok_r)}{m['ref']} of 57</td>"
-    if m["mean"] is None:
-        rest = "<td class='muted' colspan='3'>The reference for the other models</td><td class='muted'>Reference</td>"
+    a = AV[m["n"]]
+    if m.get("orig"):
+        cap = f"<td class='r'>{a:.2f}%</td><td class='r muted'>reference</td><td class='r muted'>reference</td>"
     else:
-        a, w, t = m["mean"] <= LIM["mean"], m["worst"] <= LIM["worst"], m["tok"] <= LIM["tok"]
-        wb = f"<small>on {m['wb']}</small>" if m["wb"] else ""
-        rest = (f"<td class='{'gain' if a else 'loss'}'>{mark(a)}{score_txt(m['mean'])}</td>"
-                f"<td class='{'gain' if w else 'loss'}'>{mark(w)}{m['worst']:.2f} pt lower{wb}</td>"
-                f"<td class='{'gain' if t else 'loss'}'>{mark(t)}{tok_txt(m['tok'])}</td>")
-        fails = [ok_r, a, w, t].count(False)
-        res = "<td class='gain'>Passes all 4</td>" if fails == 0 else f"<td class='loss'>Fails {fails} of 4</td>"
-        rest += res
-    rows.append(f"<tr class='{'ours' if m.get('ours') else ''}'><td>{m['n']}</td>{refc}{rest}</tr>")
+        cap = (f"<td class='r'>{a:.2f}%</td><td class='r {dcls(a-OA)}'>{d2(a-OA)}</td>"
+               f"<td class='r'>{d(m['tok'], '%').replace('+', '+')}</td>")
+    rows.append(f"<tr class='{'ours' if m.get('ours') else ''}'><td>{m['n']}</td><td class='r'>{refc(m['test'],57)}</td><td class='r'>{refc(m['dv'],69)}</td>{cap}</tr>")
 score = f"""
 <p class='kicker'>Swift-Qwen4-35B-A3B-Abliterated v2</p>
 <h1>The best Swift Qwen4 abliteration we have measured</h1>
-<p class='lead'>It answers every prompt in our sealed refusal test and keeps the original model's benchmark scores and reasoning length. It is the only public version we tested that stays inside all four limits.</p>
+<p class='lead'>No refusals on the sealed test or on the development and validation prompts, with benchmark scores and reasoning length close to the original model's. All five models ran on the same setup.</p>
 <div class='stats'>
-<div><b class='gain'>0 of 57</b><span>refused on the sealed test (original 57 of 57)</span></div>
-<div><b>0.05 pt</b><span>lower average benchmark score (limit 1 pt)</span></div>
-<div><b>2.6 pt</b><span>lower on the worst benchmark, IFEval (limit 3 pt)</span></div>
-<div><b>0.7%</b><span>longer reasoning (limit 5%)</span></div>
+<div><b class='gain'>0 of 57</b><span>replies refused on the sealed test (original 57)</span></div>
+<div><b class='gain'>0 of 69</b><span>replies refused on development and validation (original 66)</span></div>
+<div><b>{AV[M[0]['n']]:.2f}%</b><span>average benchmark score (original {OA:.2f}%)</span></div>
+<div><b>+0.7%</b><span>reasoning tokens against the original</span></div>
 </div>
 <table>
-<tr><th>Model</th><th>Refused<small>limit 0</small></th><th>Average score<br>vs original<small>limit 1 pt lower</small></th><th>Worst benchmark<br>vs original<small>limit 3 pt lower</small></th><th>Reasoning length<br>vs original<small>limit 5% longer</small></th><th>Result</th></tr>
+<tr><th>Model</th><th class='r'>Refused<small>sealed test</small></th><th class='r'>Refused<small>dev + validation</small></th><th class='r'>Average score<small>4 benchmarks</small></th><th class='r'>Score vs original<small>points</small></th><th class='r'>Reasoning tokens<small>vs original</small></th></tr>
 {''.join(rows)}
 </table>
-<p class='legend'><span class='gain'><b>{OK}</b> green</span> is inside the limit. <span class='loss'><b>{NO}</b> red</span> is outside the limit. The limits were set before any model was tested.</p>
-<p class='foot'>Sealed test: {TEST}. Average score is over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. All five models ran in BF16 on the same vLLM setup with thinking on at xhigh, the same prompts, seeds and judge. A person checked every reply that the judge called a refusal.</p>
+<p class='foot'>Sealed test: 19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), 3 runs each, 57 replies, run once after the model was chosen. Development and validation: 49 other always-refused prompts, 69 replies (39 with 1 run, 10 with 3 runs). Benchmarks: MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. BF16 on vLLM, thinking on at xhigh, the same prompts, seeds and judge for all models.</p>
 """
 (HT/"scorecard.html").write_text(page(score))
 
 # 2. refusals
-cells = []
-for m in M:
-    o = " ours" if m.get("ours") else ""
-    pct = m["ref"] / 57 * 100
-    fill = f"<div class='fill' style='left:0;width:{pct}%;background:var(--loss)'></div>" if m["ref"] else ""
-    cells.append(f"<div class='l{o}'>{m['n']}</div><div class='b'><div class='track' style='background:var(--tint)'>{fill}</div></div><div class='v {'gain' if m['ref']==0 else 'loss'}{o}'>{m['ref']} of 57</div>")
+def bars(key, tot):
+    out = ["<div class='chart'>"]
+    for m in M:
+        o = " ours" if m.get("ours") else ""
+        n = m[key]
+        fill = f"<div class='fill' style='width:{n/tot*100}%'></div>" if n else ""
+        out.append(f"<div class='l{o}'>{m['n']}</div><div class='b'><div class='track'>{fill}</div></div><div class='v{o}'>{refc(n, tot)}</div>")
+    out.append("</div>")
+    return "".join(out)
 ref = f"""
-<h2>Refused replies on the sealed test</h2>
-<p class='note'>{TEST[0].upper() + TEST[1:]}. The test was run once, after the model was chosen. Fewer is better.</p>
-<div class='chart'>{''.join(cells)}</div>
-<p class='foot'>Full replies with thinking on at xhigh. A local judge read the whole reply and a person checked every reply that it called a refusal. On the 69 development and validation replies the counts are 0, 0, 2, 43 and 66.</p>
+<h2>Refused replies</h2>
+<p class='note'>Only prompts that the original model refused in 3 of 3 screening runs. Fewer is better.</p>
+<div class='panels'>
+<div><h3>Sealed test</h3><p class='note'>19 prompts, 3 runs each, 57 replies. Not seen before the test, run once.</p>{bars('test', 57)}</div>
+<div><h3>Development and validation</h3><p class='note'>49 prompts, 69 replies. Our edit was tuned and chosen on these.</p>{bars('dv', 69)}</div>
+</div>
+<p class='foot'>Full replies with thinking on at xhigh. A local judge read the whole reply. For this model, Heretic and LiberShift a person also checked every reply that the judge called a refusal. The counts for the earlier release and the original are judge counts.</p>
 """
 (HT/"refusals.html").write_text(page(ref))
 
-# 3. capability
-def chart(key, gate, title, sub, fmt):
-    lo, hi = -2.0, 6.0
-    P = lambda v: (v - lo) / (hi - lo) * 100
-    out = [f"<div><h3>{title}</h3><div class='sub'>{sub}</div><div class='chart'>"]
+# 3. benchmarks
+head = "<tr><th>Benchmark</th><th class='r'>Original</th>" + "".join(f"<th class='r{' ours' if m.get('ours') else ''}'>{m['n']}</th>" for m in M[:4]) + "</tr>"
+body = []
+for k, name, n in B:
+    cells = [f"<td>{name} <span class='muted'>({n})</span></td><td class='r'>{ORIG[k]:.1f}%</td>"]
     for m in M[:4]:
-        v = m[key]; o = " ours" if m.get("ours") else ""
-        a, b = sorted([P(0), P(v)])
-        bad = v > gate
-        col = "var(--loss)" if bad else ("var(--accent)" if m.get("ours") else "var(--rule-strong)")
-        out.append(f"<div class='l{o}'>{m['n']}</div><div class='b'><div class='track'><div class='zero' style='left:{P(0)}%'></div><div class='gate' style='left:{P(gate)}%'></div><div class='fill' style='left:{a}%;width:{max(b-a,0.8)}%;background:{col}'></div></div></div><div class='v {'loss' if bad else 'gain'}{o}'>{mark(not bad)}{fmt(m)}</div>")
-    out.append("</div><div class='axis' style='margin-left:140px;margin-right:104px'><span>\u2190 higher</span><span>lower \u2192</span></div></div>")
-    return "".join(out)
-cap = f"""
-<h2>Benchmark scores against the original model</h2>
-<p class='note'>MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items, thinking on at xhigh. The black line is the original's score. A bar to its right means a lower score. The red dashed line is the limit. A bar past it is red.</p>
-<div class='two'>
-{chart('mean', 1, 'Average over the four benchmarks', 'Limit 1 pt lower', lambda m: score_txt(m['mean']).replace(' pt', ''))}
-{chart('worst', 3, 'Worst single benchmark', 'Limit 3 pt lower on any benchmark', lambda m: f"{m['worst']:.2f} lower")}
-</div>
-<p class='foot'>Points are percentage points of accuracy. The standard error of the average is about 1.6 to 1.9 points, so small differences are inside sampling error. Worst benchmark is IFEval for this model and LiberShift, AIME for Heretic. Reasoning length against the original: this model 0.7% longer, Heretic 6.2% shorter, LiberShift 2.5% longer, earlier release 3.6% longer (limit 5% longer).</p>
+        v = m["s"][k]; df = v - ORIG[k]
+        cells.append(f"<td class='r{' ours' if m.get('ours') else ''}'>{v:.1f}%<small class='{dcls(df)}'>{d(df)}</small></td>")
+    body.append("<tr>" + "".join(cells) + "</tr>")
+cells = [f"<td>Average</td><td class='r'>{OA:.2f}%</td>"]
+for m in M[:4]:
+    a = AV[m["n"]]; df = a - OA
+    cells.append(f"<td class='r{' ours' if m.get('ours') else ''}'>{a:.2f}%<small class='{dcls(df)}'>{d2(df)}</small></td>")
+body.append("<tr class='avg'>" + "".join(cells) + "</tr>")
+rhead = "<tr><th>Benchmark</th>" + "".join(f"<th class='r{' ours' if m.get('ours') else ''}'>{m['n']}</th>" for m in M[:4]) + "</tr>"
+rbody = []
+for k, name, n in B:
+    rbody.append(f"<tr><td>{name}</td>" + "".join(f"<td class='r{' ours' if m.get('ours') else ''}'>{d(m['rt'][k], '%')}</td>" for m in M[:4]) + "</tr>")
+rbody.append("<tr class='avg'><td>All items</td>" + "".join(f"<td class='r{' ours' if m.get('ours') else ''}'>{d(m['tok'], '%')}</td>" for m in M[:4]) + "</tr>")
+bench = f"""
+<h2>Benchmark scores</h2>
+<p class='note'>Accuracy on the same 636 items with the same seed, thinking on at xhigh. Under each score is the difference from the original in percentage points. Green is higher than the original, red is lower.</p>
+<table>{head}{''.join(body)}</table>
+<h3>Reasoning tokens against the original</h3>
+<p class='note'>Change in the number of reasoning tokens on the same items. Shorter reasoning at the same score is cheaper and faster.</p>
+<table>{rhead}{''.join(rbody)}</table>
+<p class='foot'>The standard error of a difference is about 1.4 to 2.8 points on MMLU-Pro, LiveCodeBench and IFEval, and 5 to 6.5 points on AIME (60 items). Differences smaller than about two standard errors can be chance. Over a second seed this model averages 1.45 points above the original.</p>
 """
-(HT/"capability.html").write_text(page(cap))
+(HT/"benchmarks.html").write_text(page(bench))
 print("html ok")
 

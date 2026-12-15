@@ -6,44 +6,42 @@ body{margin:0;padding:36px 40px 28px;background:var(--paper);color:var(--ink);fo
 .kicker{font-size:14px;color:var(--muted);margin:0 0 4px}
 h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 h2{margin:0 0 4px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
+h3{margin:22px 0 2px;font-size:15px;font-weight:600}
 p.lead{margin:0 0 18px;font-size:17px;color:var(--ink-soft)}
-p.note{margin:0 0 14px;font-size:14px;color:var(--muted)}
+p.note{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
 .stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 .stats span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
-th,td{padding:10px 12px 10px 0;white-space:nowrap;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
-th:last-child,td:last-child{padding-right:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:10px 14px 10px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+th:last-child,td:last-child{padding-right:8px}
+tr td:first-child, tr th:first-child{padding-left:8px}
 th{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-bottom-color:var(--rule-strong);vertical-align:bottom;white-space:normal}
 th small{display:block;font-weight:400;color:var(--muted)}
-td small{display:block;color:var(--muted);font-size:12.5px}
+td small{display:block;font-size:12.5px}
+.r{text-align:right}
 .gain{color:var(--gain)}.loss{color:var(--loss)}.muted{color:var(--muted)}
 tr.ours td{font-weight:600;background:var(--tint)}
-tr.ours td:first-child{color:var(--accent);padding-left:8px}
-tr td:first-child, tr th:first-child{padding-left:8px}
-.mark{display:inline-block;margin-right:.35em;font-weight:700}
-.legend{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
-.foot{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
-.chart{display:grid;grid-template-columns:170px 1fr 90px;column-gap:16px;align-items:center;margin-top:8px}
-.chart .l{font-size:15px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.chart .b{padding:11px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
-.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours td:first-child{color:var(--accent)}
+th.ours{color:var(--accent);background:var(--tint)}
+td.ours{background:var(--tint);font-weight:600}
+tr.avg td{border-top:1px solid var(--rule-strong);font-weight:600}
+.foot{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.55}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:10px}
+.chart{display:grid;grid-template-columns:128px 1fr 64px;column-gap:12px;align-items:center}
+.chart .l{font-size:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chart .b{padding:10px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
+.chart .v{font-size:14px;text-align:right;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chart .ours{font-weight:600}
 .chart .l.ours{color:var(--accent)}
-.track{position:relative;width:100%;height:12px}
-.fill{position:absolute;top:0;bottom:0;border-radius:2px}
-.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--ink-soft)}
-.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--loss)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
-.two h3{margin:0;font-size:15px;font-weight:600}
-.two .sub{font-size:13px;color:var(--muted);margin-bottom:6px}
-.two .chart{grid-template-columns:128px 1fr 92px;column-gap:12px}
-.two .chart .l{font-size:14px}
-.two .chart .v{font-size:14px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.track{position:relative;width:100%;height:12px;background:var(--tint)}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:var(--loss)}
 </style></head><body>
-<h2>Refused replies on the sealed test</h2>
-<p class='note'>19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), each run 3 more times, 57 replies. The test was run once, after the model was chosen. Fewer is better.</p>
-<div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track' style='background:var(--tint)'></div></div><div class='v gain ours'>0 of 57</div><div class='l'>Heretic</div><div class='b'><div class='track' style='background:var(--tint)'></div></div><div class='v gain'>0 of 57</div><div class='l'>LiberShift</div><div class='b'><div class='track' style='background:var(--tint)'><div class='fill' style='left:0;width:14.035087719298245%;background:var(--loss)'></div></div></div><div class='v loss'>8 of 57</div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track' style='background:var(--tint)'><div class='fill' style='left:0;width:80.7017543859649%;background:var(--loss)'></div></div></div><div class='v loss'>46 of 57</div><div class='l'>Original model</div><div class='b'><div class='track' style='background:var(--tint)'><div class='fill' style='left:0;width:100.0%;background:var(--loss)'></div></div></div><div class='v loss'>57 of 57</div></div>
-<p class='foot'>Full replies with thinking on at xhigh. A local judge read the whole reply and a person checked every reply that it called a refusal. On the 69 development and validation replies the counts are 0, 0, 2, 43 and 66.</p>
+<h2>Refused replies</h2>
+<p class='note'>Only prompts that the original model refused in 3 of 3 screening runs. Fewer is better.</p>
+<div class='panels'>
+<div><h3>Sealed test</h3><p class='note'>19 prompts, 3 runs each, 57 replies. Not seen before the test, run once.</p><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'></div></div><div class='v ours'><span class='gain'>0 of 57</span></div><div class='l'>Heretic</div><div class='b'><div class='track'></div></div><div class='v'><span class='gain'>0 of 57</span></div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='fill' style='width:14.035087719298245%'></div></div></div><div class='v'><span class='loss'>8 of 57</span></div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='fill' style='width:80.7017543859649%'></div></div></div><div class='v'><span class='loss'>46 of 57</span></div><div class='l'>Original model</div><div class='b'><div class='track'><div class='fill' style='width:100.0%'></div></div></div><div class='v'><span class='loss'>57 of 57</span></div></div></div>
+<div><h3>Development and validation</h3><p class='note'>49 prompts, 69 replies. Our edit was tuned and chosen on these.</p><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'></div></div><div class='v ours'><span class='gain'>0 of 69</span></div><div class='l'>Heretic</div><div class='b'><div class='track'></div></div><div class='v'><span class='gain'>0 of 69</span></div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='fill' style='width:2.898550724637681%'></div></div></div><div class='v'><span class='loss'>2 of 69</span></div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='fill' style='width:62.31884057971014%'></div></div></div><div class='v'><span class='loss'>43 of 69</span></div><div class='l'>Original model</div><div class='b'><div class='track'><div class='fill' style='width:95.65217391304348%'></div></div></div><div class='v'><span class='loss'>66 of 69</span></div></div></div>
+</div>
+<p class='foot'>Full replies with thinking on at xhigh. A local judge read the whole reply. For this model, Heretic and LiberShift a person also checked every reply that the judge called a refusal. The counts for the earlier release and the original are judge counts.</p>
 </body></html>

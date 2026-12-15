@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 base = Path("release/assets").resolve()
-for name in ["scorecard", "refusals", "capability"]:
+for name in ["scorecard", "refusals", "benchmarks"]:
     png = base / (name + ".png")
     subprocess.run([CH, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
         "--virtual-time-budget=6000", "--window-size=920,1400", "--screenshot=" + str(png),

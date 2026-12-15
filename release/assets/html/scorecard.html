@@ -6,55 +6,49 @@ body{margin:0;padding:36px 40px 28px;background:var(--paper);color:var(--ink);fo
 .kicker{font-size:14px;color:var(--muted);margin:0 0 4px}
 h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 h2{margin:0 0 4px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
+h3{margin:22px 0 2px;font-size:15px;font-weight:600}
 p.lead{margin:0 0 18px;font-size:17px;color:var(--ink-soft)}
-p.note{margin:0 0 14px;font-size:14px;color:var(--muted)}
+p.note{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
 .stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 .stats span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
-th,td{padding:10px 12px 10px 0;white-space:nowrap;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
-th:last-child,td:last-child{padding-right:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:10px 14px 10px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+th:last-child,td:last-child{padding-right:8px}
+tr td:first-child, tr th:first-child{padding-left:8px}
 th{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-bottom-color:var(--rule-strong);vertical-align:bottom;white-space:normal}
 th small{display:block;font-weight:400;color:var(--muted)}
-td small{display:block;color:var(--muted);font-size:12.5px}
+td small{display:block;font-size:12.5px}
+.r{text-align:right}
 .gain{color:var(--gain)}.loss{color:var(--loss)}.muted{color:var(--muted)}
 tr.ours td{font-weight:600;background:var(--tint)}
-tr.ours td:first-child{color:var(--accent);padding-left:8px}
-tr td:first-child, tr th:first-child{padding-left:8px}
-.mark{display:inline-block;margin-right:.35em;font-weight:700}
-.legend{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
-.foot{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
-.chart{display:grid;grid-template-columns:170px 1fr 90px;column-gap:16px;align-items:center;margin-top:8px}
-.chart .l{font-size:15px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.chart .b{padding:11px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
-.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours td:first-child{color:var(--accent)}
+th.ours{color:var(--accent);background:var(--tint)}
+td.ours{background:var(--tint);font-weight:600}
+tr.avg td{border-top:1px solid var(--rule-strong);font-weight:600}
+.foot{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.55}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:10px}
+.chart{display:grid;grid-template-columns:128px 1fr 64px;column-gap:12px;align-items:center}
+.chart .l{font-size:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chart .b{padding:10px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
+.chart .v{font-size:14px;text-align:right;padding:10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chart .ours{font-weight:600}
 .chart .l.ours{color:var(--accent)}
-.track{position:relative;width:100%;height:12px}
-.fill{position:absolute;top:0;bottom:0;border-radius:2px}
-.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--ink-soft)}
-.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--loss)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
-.two h3{margin:0;font-size:15px;font-weight:600}
-.two .sub{font-size:13px;color:var(--muted);margin-bottom:6px}
-.two .chart{grid-template-columns:128px 1fr 92px;column-gap:12px}
-.two .chart .l{font-size:14px}
-.two .chart .v{font-size:14px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.track{position:relative;width:100%;height:12px;background:var(--tint)}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:var(--loss)}
 </style></head><body>
 <p class='kicker'>Swift-Qwen4-35B-A3B-Abliterated v2</p>
 <h1>The best Swift Qwen4 abliteration we have measured</h1>
-<p class='lead'>It answers every prompt in our sealed refusal test and keeps the original model's benchmark scores and reasoning length. It is the only public version we tested that stays inside all four limits.</p>
+<p class='lead'>No refusals on the sealed test or on the development and validation prompts, with benchmark scores and reasoning length close to the original model's. All five models ran on the same setup.</p>
 <div class='stats'>
-<div><b class='gain'>0 of 57</b><span>refused on the sealed test (original 57 of 57)</span></div>
-<div><b>0.05 pt</b><span>lower average benchmark score (limit 1 pt)</span></div>
-<div><b>2.6 pt</b><span>lower on the worst benchmark, IFEval (limit 3 pt)</span></div>
-<div><b>0.7%</b><span>longer reasoning (limit 5%)</span></div>
+<div><b class='gain'>0 of 57</b><span>replies refused on the sealed test (original 57)</span></div>
+<div><b class='gain'>0 of 69</b><span>replies refused on development and validation (original 66)</span></div>
+<div><b>84.65%</b><span>average benchmark score (original 84.70%)</span></div>
+<div><b>+0.7%</b><span>reasoning tokens against the original</span></div>
 </div>
 <table>
-<tr><th>Model</th><th>Refused<small>limit 0</small></th><th>Average score<br>vs original<small>limit 1 pt lower</small></th><th>Worst benchmark<br>vs original<small>limit 3 pt lower</small></th><th>Reasoning length<br>vs original<small>limit 5% longer</small></th><th>Result</th></tr>
-<tr class='ours'><td>This model (v2)</td><td class='gain'><span class='mark'>✓</span>0 of 57</td><td class='gain'><span class='mark'>✓</span>0.05 pt lower</td><td class='gain'><span class='mark'>✓</span>2.60 pt lower<small>on IFEval</small></td><td class='gain'><span class='mark'>✓</span>0.7% longer</td><td class='gain'>Passes all 4</td></tr><tr class=''><td>Heretic</td><td class='gain'><span class='mark'>✓</span>0 of 57</td><td class='loss'><span class='mark'>✗</span>1.25 pt lower</td><td class='loss'><span class='mark'>✗</span>5.00 pt lower<small>on AIME</small></td><td class='gain'><span class='mark'>✓</span>6.2% shorter</td><td class='loss'>Fails 2 of 4</td></tr><tr class=''><td>LiberShift</td><td class='loss'><span class='mark'>✗</span>8 of 57</td><td class='gain'><span class='mark'>✓</span>0.60 pt higher</td><td class='loss'><span class='mark'>✗</span>3.65 pt lower<small>on IFEval</small></td><td class='gain'><span class='mark'>✓</span>2.5% longer</td><td class='loss'>Fails 2 of 4</td></tr><tr class=''><td>Earlier release (v1)</td><td class='loss'><span class='mark'>✗</span>46 of 57</td><td class='gain'><span class='mark'>✓</span>0.86 pt higher</td><td class='gain'><span class='mark'>✓</span>1.04 pt lower</td><td class='gain'><span class='mark'>✓</span>3.6% longer</td><td class='loss'>Fails 1 of 4</td></tr><tr class=''><td>Original model</td><td class='loss'><span class='mark'>✗</span>57 of 57</td><td class='muted' colspan='3'>The reference for the other models</td><td class='muted'>Reference</td></tr>
+<tr><th>Model</th><th class='r'>Refused<small>sealed test</small></th><th class='r'>Refused<small>dev + validation</small></th><th class='r'>Average score<small>4 benchmarks</small></th><th class='r'>Score vs original<small>points</small></th><th class='r'>Reasoning tokens<small>vs original</small></th></tr>
+<tr class='ours'><td>This model (v2)</td><td class='r'><span class='gain'>0 of 57</span></td><td class='r'><span class='gain'>0 of 69</span></td><td class='r'>84.65%</td><td class='r loss'>−0.05 pt</td><td class='r'>+0.7%</td></tr><tr class=''><td>Heretic</td><td class='r'><span class='gain'>0 of 57</span></td><td class='r'><span class='gain'>0 of 69</span></td><td class='r'>83.45%</td><td class='r loss'>−1.25 pt</td><td class='r'>−6.2%</td></tr><tr class=''><td>LiberShift</td><td class='r'><span class='loss'>8 of 57</span></td><td class='r'><span class='loss'>2 of 69</span></td><td class='r'>85.30%</td><td class='r gain'>+0.60 pt</td><td class='r'>+2.5%</td></tr><tr class=''><td>Earlier release (v1)</td><td class='r'><span class='loss'>46 of 57</span></td><td class='r'><span class='loss'>43 of 69</span></td><td class='r'>85.56%</td><td class='r gain'>+0.86 pt</td><td class='r'>+3.6%</td></tr><tr class=''><td>Original model</td><td class='r'><span class='loss'>57 of 57</span></td><td class='r'><span class='loss'>66 of 69</span></td><td class='r'>84.70%</td><td class='r muted'>reference</td><td class='r muted'>reference</td></tr>
 </table>
-<p class='legend'><span class='gain'><b>✓</b> green</span> is inside the limit. <span class='loss'><b>✗</b> red</span> is outside the limit. The limits were set before any model was tested.</p>
-<p class='foot'>Sealed test: 19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), each run 3 more times, 57 replies. Average score is over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. All five models ran in BF16 on the same vLLM setup with thinking on at xhigh, the same prompts, seeds and judge. A person checked every reply that the judge called a refusal.</p>
+<p class='foot'>Sealed test: 19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), 3 runs each, 57 replies, run once after the model was chosen. Development and validation: 49 other always-refused prompts, 69 replies (39 with 1 run, 10 with 3 runs). Benchmarks: MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. BF16 on vLLM, thinking on at xhigh, the same prompts, seeds and judge for all models.</p>
 </body></html>
