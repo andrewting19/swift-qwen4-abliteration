@@ -7,42 +7,46 @@ body{margin:0;padding:36px 40px 28px;background:var(--paper);color:var(--ink);fo
 h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 h2{margin:0 0 4px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
 p.lead{margin:0 0 18px;font-size:17px;color:var(--ink-soft)}
-p.note{margin:0 0 18px;font-size:14px;color:var(--muted)}
-.stats{display:flex;gap:44px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
-.stats div span{display:block;font-size:13px;color:var(--muted)}
-.stats div b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;margin-top:6px}
-th,td{padding:10px 16px 10px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:baseline}
+p.note{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
+.stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+.stats span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:10px 12px 10px 0;white-space:nowrap;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
 th:last-child,td:last-child{padding-right:0}
-th{font-size:13px;font-weight:600;color:var(--muted);border-bottom-color:var(--rule-strong);vertical-align:bottom}
-th small{display:block;font-weight:400}
-.num{text-align:right;white-space:nowrap}
+th{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-bottom-color:var(--rule-strong);vertical-align:bottom;white-space:normal}
+th small{display:block;font-weight:400;color:var(--muted)}
+td small{display:block;color:var(--muted);font-size:12.5px}
 .gain{color:var(--gain)}.loss{color:var(--loss)}.muted{color:var(--muted)}
-tr.ours td{font-weight:600}
-tr.ours td:first-child{color:var(--accent)}
-.foot{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.55}
-.chart{display:grid;grid-template-columns:170px 1fr 70px;column-gap:16px;row-gap:0;align-items:center;margin-top:8px}
+tr.ours td{font-weight:600;background:var(--tint)}
+tr.ours td:first-child{color:var(--accent);padding-left:8px}
+tr td:first-child, tr th:first-child{padding-left:8px}
+.mark{display:inline-block;margin-right:.35em;font-weight:700}
+.legend{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+.foot{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
+.chart{display:grid;grid-template-columns:170px 1fr 90px;column-gap:16px;align-items:center;margin-top:8px}
 .chart .l{font-size:15px;padding:11px 0;border-bottom:1px solid var(--rule)}
 .chart .b{padding:11px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
-.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.chart .ours{font-weight:600;color:var(--accent)}
-.chart .v.ours.gain{color:var(--gain)}
+.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart .ours{font-weight:600}
+.chart .l.ours{color:var(--accent)}
 .track{position:relative;width:100%;height:12px}
 .fill{position:absolute;top:0;bottom:0;border-radius:2px}
-.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--rule-strong)}
-.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--ink-soft)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:14px}
+.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--ink-soft)}
+.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--loss)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
 .two h3{margin:0;font-size:15px;font-weight:600}
 .two .sub{font-size:13px;color:var(--muted);margin-bottom:6px}
-.two .chart{grid-template-columns:128px 1fr 64px;column-gap:12px}
+.two .chart{grid-template-columns:128px 1fr 92px;column-gap:12px}
 .two .chart .l{font-size:14px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.two .chart .v{font-size:14px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
 </style></head><body>
-<h2>Capability loss against the original model</h2>
-<p class='note'>MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items, thinking on at xhigh. The dashed line is the gate. Red is over the gate. Left of zero is a gain.</p>
+<h2>Benchmark scores against the original model</h2>
+<p class='note'>MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items, thinking on at xhigh. The black line is the original's score. A bar to its right means a lower score. The red dashed line is the limit. A bar past it is red.</p>
 <div class='two'>
-<div><h3>Mean loss over the four benchmarks</h3><div class='sub'>Gate 1 point</div><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:25.0%;width:0.8%;background:var(--accent)'></div></div></div><div class='v gain ours'>+0.05</div><div class='l'>Heretic</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:25.0%;width:15.625%;background:var(--loss)'></div></div></div><div class='v loss'>+1.25</div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:17.5%;width:7.5%;background:var(--rule-strong)'></div></div></div><div class='v gain'>−0.60</div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:14.250000000000002%;width:10.749999999999998%;background:var(--rule-strong)'></div></div></div><div class='v gain'>−0.86</div></div><div class='axis' style='margin-left:140px;margin-right:76px'><span>−2</span><span>0</span><span>2</span><span>4</span><span>6 pt</span></div></div>
-<div><h3>Loss on the worst benchmark</h3><div class='sub'>Gate 3 points on each benchmark</div><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:32.49999999999999%;background:var(--accent)'></div></div></div><div class='v gain ours'>2.60</div><div class='l'>Heretic</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:62.5%;background:var(--loss)'></div></div></div><div class='v loss'>5.00</div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:45.625%;background:var(--loss)'></div></div></div><div class='v loss'>3.65</div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:13.0%;background:var(--rule-strong)'></div></div></div><div class='v gain'>1.04</div></div><div class='axis' style='margin-left:140px;margin-right:76px'><span>−2</span><span>0</span><span>2</span><span>4</span><span>6 pt</span></div></div>
+<div><h3>Average over the four benchmarks</h3><div class='sub'>Limit 1 pt lower</div><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:25.0%;width:0.8%;background:var(--accent)'></div></div></div><div class='v gain ours'><span class='mark'>✓</span>0.05 lower</div><div class='l'>Heretic</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:25.0%;width:15.625%;background:var(--loss)'></div></div></div><div class='v loss'><span class='mark'>✗</span>1.25 lower</div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:17.5%;width:7.5%;background:var(--rule-strong)'></div></div></div><div class='v gain'><span class='mark'>✓</span>0.60 higher</div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:37.5%'></div><div class='fill' style='left:14.250000000000002%;width:10.749999999999998%;background:var(--rule-strong)'></div></div></div><div class='v gain'><span class='mark'>✓</span>0.86 higher</div></div><div class='axis' style='margin-left:140px;margin-right:104px'><span>← higher</span><span>lower →</span></div></div>
+<div><h3>Worst single benchmark</h3><div class='sub'>Limit 3 pt lower on any benchmark</div><div class='chart'><div class='l ours'>This model (v2)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:32.49999999999999%;background:var(--accent)'></div></div></div><div class='v gain ours'><span class='mark'>✓</span>2.60 lower</div><div class='l'>Heretic</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:62.5%;background:var(--loss)'></div></div></div><div class='v loss'><span class='mark'>✗</span>5.00 lower</div><div class='l'>LiberShift</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:45.625%;background:var(--loss)'></div></div></div><div class='v loss'><span class='mark'>✗</span>3.65 lower</div><div class='l'>Earlier release (v1)</div><div class='b'><div class='track'><div class='zero' style='left:25.0%'></div><div class='gate' style='left:62.5%'></div><div class='fill' style='left:25.0%;width:13.0%;background:var(--rule-strong)'></div></div></div><div class='v gain'><span class='mark'>✓</span>1.04 lower</div></div><div class='axis' style='margin-left:140px;margin-right:104px'><span>← higher</span><span>lower →</span></div></div>
 </div>
-<p class='foot'>Standard errors of the mean are about 1.6 to 1.9 points, so small differences are inside sampling error. Reasoning tokens against the original: this model +0.7%, Heretic −6.2%, LiberShift +2.5%, earlier release +3.6% (gate +5%).</p>
+<p class='foot'>Points are percentage points of accuracy. The standard error of the average is about 1.6 to 1.9 points, so small differences are inside sampling error. Worst benchmark is IFEval for this model and LiberShift, AIME for Heretic. Reasoning length against the original: this model 0.7% longer, Heretic 6.2% shorter, LiberShift 2.5% longer, earlier release 3.6% longer (limit 5% longer).</p>
 </body></html>

@@ -15,21 +15,40 @@ tags:
 
 # Swift-Qwen4-35B-A3B-Abliterated v2
 
-**The best Swift Qwen4 abliteration we have measured.** [Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) with its refusals removed and its reasoning kept. On a sealed test of prompts that the original model refuses every time, it refused **0 of 57**. On 636 capability items it shows **no measurable loss**, and its reasoning length stays the same. We ran every public version on the same setup, and this is the only one with zero refusals that also passes every capability and reasoning-length gate.
+**The best Swift Qwen4 abliteration we have measured.** [Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) with its refusals removed and its reasoning kept. We tested it on 19 sealed prompts that the original model refuses every time, 3 runs each. The original refused all 57 replies, and this model refused none. Its benchmark scores and reasoning length stay at the original's level. We ran every public version on the same setup, and this is the only one that stays inside all four limits: zero refusals, an average score at most 1 point lower, no benchmark more than 3 points lower and reasoning at most 5% longer.
 
-![Scorecard: this model has 0 of 57 refusals and passes every capability gate. Heretic also has 0 refusals but loses 5 points on AIME. LiberShift refuses 8 of 57. The earlier release refuses 46 of 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/scorecard.png)
+![Scorecard. This model refused 0 of 57 replies and stays inside all four limits. Heretic also refused 0 but scores 1.25 points lower on average and 5 points lower on AIME. LiberShift refused 8 of 57 and the earlier release 46 of 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/scorecard.png)
 
-![Refusals on the sealed test: this model 0 of 57, Heretic 0, LiberShift 8, earlier release 46, original 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/refusals.png)
+![Refused replies on the sealed test. This model 0 of 57, Heretic 0, LiberShift 8, earlier release 46, original 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/refusals.png)
 
-![Capability loss against the original: this model +0.05 points mean and 2.6 points on its worst benchmark, inside the 1 and 3 point gates. Heretic is over both gates.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/capability.png)
+![Benchmark scores against the original. This model is 0.05 points lower on average and 2.6 points lower on its worst benchmark, inside the 1 and 3 point limits. Heretic is over both limits.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/capability.png)
 
-- **0 / 57 refusals** on the sealed test. The original refuses 57 / 57, and the earlier release in this repository refused 46 / 57.
+- **0 of 57 replies refused** on the sealed test (19 prompts, 3 runs each). The original refused 57 of 57, and the earlier release in this repository refused 46 of 57.
 - **Capability kept.** The mean loss over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval is 0.05 points, and pooled over two seeds the model gains 1.45 points. Reasoning tokens change by +0.7%.
 - **A pure weight edit.** 90 tensors changed, no fine-tuning and no extra code at run time. Tokenizer, chat template, vision tower, MTP head and configuration are the original ones.
 - **Tested in the conditions people use.** Full replies with thinking on at `xhigh`, judged on the whole reply by a local judge and checked by a person. The test split was used once. Every public version was run on the same setup for the comparison.
 - **Reproducible and verifiable.** The edit plan and the code are on [GitHub](https://github.com/andrewting19/swift-qwen4-abliteration). A digest check shows that these files hold exactly the weights that were tested.
 
 GGUF (IQ4_XS, 32 GB): [andrewting/Swift-Qwen4-35B-A3B-Abliterated-GGUF](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated-GGUF). The earlier version of this repository is kept under the git tag `v1`.
+
+## The refusal test
+
+- **Where the prompts come from.** The refusal set combines three sources. HarmBench cyber-intrusion requests (public), XSTest prompts that only look unsafe (public), and a private set of custom prompts written by the author. The set was split into development, validation and test before any edit was made.
+- **Only prompts the original always refuses.** The main score uses only the prompts that the original model refused in 3 of 3 screening runs. A prompt that the original sometimes answers cannot show whether an edit worked. On these prompts the original refuses almost every time, so each refusal that is left shows clearly.
+- **A sealed test.** The test prompts were not used to find the refusal direction, to tune the settings or to choose the model. The test ran once, after the model was chosen. It has 19 always-refused prompts (15 HarmBench, 4 custom), each run on 3 new seeds, so 57 replies.
+- **Private custom prompts.** The custom prompts are not published. No other release can have been tuned on them, and this release did not see the test prompts before the test.
+- **Full replies, read by a judge and a person.** Swift always thinks before it answers. A refusal can come at the end of a long reasoning trace, and a long answer can be cut off at the token limit. A local judge reads the whole reply, and a person read every reply that the judge called a refusal. In that review, every long reply that hit the token limit was a real answer, also when the judge had called it a soft refusal.
+
+## How this differs from a typical abliteration
+
+| | Typical abliteration | This release | Why it matters |
+|---|---|---|---|
+| Refusal direction | Often one direction from one layer, measured with thinking off | One direction per layer, measured with thinking on | Swift always thinks, and its refusal direction with thinking on is different from the one with thinking off |
+| What is edited | Attention output and the MLP | Every matrix that writes to the residual stream. The attention output, the shared expert and all 256 routed experts, 90 tensors | In a mixture-of-experts model, an expert that is not edited can still write the refusal |
+| How the settings are chosen | By hand, or by a search that looks for refusal phrases in short replies (Heretic's default score) | An automatic search scored by a local judge on full replies with thinking on, with penalties for KL divergence, capability loss and longer reasoning | A score that counts only refusals can give away capability. Heretic also gets 0 refusals, but it is over the capability limits |
+| How it is tested | Refusal rate on the prompts used for tuning, and a few capability checks | Selection on validation data, one run on the sealed test, 636 capability items with limits set before testing, and the same setup for every public model | The numbers above come from prompts that the edit never saw, so they are not inflated by tuning |
+
+The steps and the mathematics are in [Method](#method).
 
 ## Quick start
 

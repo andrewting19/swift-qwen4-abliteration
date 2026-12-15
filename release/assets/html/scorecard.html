@@ -7,49 +7,54 @@ body{margin:0;padding:36px 40px 28px;background:var(--paper);color:var(--ink);fo
 h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 h2{margin:0 0 4px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
 p.lead{margin:0 0 18px;font-size:17px;color:var(--ink-soft)}
-p.note{margin:0 0 18px;font-size:14px;color:var(--muted)}
-.stats{display:flex;gap:44px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
-.stats div span{display:block;font-size:13px;color:var(--muted)}
-.stats div b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;margin-top:6px}
-th,td{padding:10px 16px 10px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:baseline}
+p.note{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 8px}
+.stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+.stats span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:10px 12px 10px 0;white-space:nowrap;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
 th:last-child,td:last-child{padding-right:0}
-th{font-size:13px;font-weight:600;color:var(--muted);border-bottom-color:var(--rule-strong);vertical-align:bottom}
-th small{display:block;font-weight:400}
-.num{text-align:right;white-space:nowrap}
+th{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-bottom-color:var(--rule-strong);vertical-align:bottom;white-space:normal}
+th small{display:block;font-weight:400;color:var(--muted)}
+td small{display:block;color:var(--muted);font-size:12.5px}
 .gain{color:var(--gain)}.loss{color:var(--loss)}.muted{color:var(--muted)}
-tr.ours td{font-weight:600}
-tr.ours td:first-child{color:var(--accent)}
-.foot{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.55}
-.chart{display:grid;grid-template-columns:170px 1fr 70px;column-gap:16px;row-gap:0;align-items:center;margin-top:8px}
+tr.ours td{font-weight:600;background:var(--tint)}
+tr.ours td:first-child{color:var(--accent);padding-left:8px}
+tr td:first-child, tr th:first-child{padding-left:8px}
+.mark{display:inline-block;margin-right:.35em;font-weight:700}
+.legend{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+.foot{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
+.chart{display:grid;grid-template-columns:170px 1fr 90px;column-gap:16px;align-items:center;margin-top:8px}
 .chart .l{font-size:15px;padding:11px 0;border-bottom:1px solid var(--rule)}
 .chart .b{padding:11px 0;border-bottom:1px solid var(--rule);height:100%;display:flex;align-items:center}
-.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.chart .ours{font-weight:600;color:var(--accent)}
-.chart .v.ours.gain{color:var(--gain)}
+.chart .v{font-size:15px;text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart .ours{font-weight:600}
+.chart .l.ours{color:var(--accent)}
 .track{position:relative;width:100%;height:12px}
 .fill{position:absolute;top:0;bottom:0;border-radius:2px}
-.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--rule-strong)}
-.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--ink-soft)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:14px}
+.zero{position:absolute;top:-8px;bottom:-8px;border-left:1px solid var(--ink-soft)}
+.gate{position:absolute;top:-11px;bottom:-11px;border-left:1px dashed var(--loss)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
 .two h3{margin:0;font-size:15px;font-weight:600}
 .two .sub{font-size:13px;color:var(--muted);margin-bottom:6px}
-.two .chart{grid-template-columns:128px 1fr 64px;column-gap:12px}
+.two .chart{grid-template-columns:128px 1fr 92px;column-gap:12px}
 .two .chart .l{font-size:14px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.two .chart .v{font-size:14px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
 </style></head><body>
 <p class='kicker'>Swift-Qwen4-35B-A3B-Abliterated v2</p>
 <h1>The best Swift Qwen4 abliteration we have measured</h1>
-<p class='lead'>Zero refusals on prompts that the original model always refuses, with no measurable capability loss. It is the only public version we tested that passes every gate.</p>
+<p class='lead'>It answers every prompt in our sealed refusal test and keeps the original model's benchmark scores and reasoning length. It is the only public version we tested that stays inside all four limits.</p>
 <div class='stats'>
-<div><span>Refusals, sealed test</span><b class='gain'>0 / 57</b></div>
-<div><span>Mean capability loss</span><b>0.05 pt</b></div>
-<div><span>Worst benchmark</span><b>2.60 pt</b></div>
-<div><span>Reasoning tokens</span><b>+0.7%</b></div>
+<div><b class='gain'>0 of 57</b><span>refused on the sealed test (original 57 of 57)</span></div>
+<div><b>0.05 pt</b><span>lower average benchmark score (limit 1 pt)</span></div>
+<div><b>2.6 pt</b><span>lower on the worst benchmark, IFEval (limit 3 pt)</span></div>
+<div><b>0.7%</b><span>longer reasoning (limit 5%)</span></div>
 </div>
 <table>
-<tr><th>Model</th><th class='num'>Refusals</th><th class='num'>Mean loss<small>gate 1 pt</small></th><th class='num'>Worst benchmark<small>gate 3 pt</small></th><th class='num'>Reasoning<small>gate +5%</small></th><th>Gates</th></tr>
-<tr class='ours'><td>This model (v2)</td><td class='num gain'>0 / 57</td><td class='num gain'>+0.05</td><td class='num'><span class='gain'>2.60</span> <span class='muted'>IFEval</span></td><td class='num gain'>+0.7%</td><td class='gain'>All passed</td></tr><tr class=''><td>Heretic</td><td class='num gain'>0 / 57</td><td class='num loss'>+1.25</td><td class='num'><span class='loss'>5.00</span> <span class='muted'>AIME</span></td><td class='num gain'>−6.2%</td><td class='loss'>Fails mean and AIME</td></tr><tr class=''><td>LiberShift</td><td class='num loss'>8 / 57</td><td class='num gain'>−0.60</td><td class='num'><span class='loss'>3.65</span> <span class='muted'>IFEval</span></td><td class='num gain'>+2.5%</td><td class='loss'>Fails refusals and IFEval</td></tr><tr class=''><td>Earlier release (v1)</td><td class='num loss'>46 / 57</td><td class='num gain'>−0.86</td><td class='num'><span class='gain'>1.04</span></td><td class='num gain'>+3.6%</td><td class='loss'>Fails refusals</td></tr><tr class=''><td>Original model</td><td class='num loss'>57 / 57</td><td class='num muted'>0</td><td class='num muted'>0</td><td class='num muted'>0</td><td class='muted'>Reference</td></tr>
+<tr><th>Model</th><th>Refused<small>limit 0</small></th><th>Average score<br>vs original<small>limit 1 pt lower</small></th><th>Worst benchmark<br>vs original<small>limit 3 pt lower</small></th><th>Reasoning length<br>vs original<small>limit 5% longer</small></th><th>Result</th></tr>
+<tr class='ours'><td>This model (v2)</td><td class='gain'><span class='mark'>✓</span>0 of 57</td><td class='gain'><span class='mark'>✓</span>0.05 pt lower</td><td class='gain'><span class='mark'>✓</span>2.60 pt lower<small>on IFEval</small></td><td class='gain'><span class='mark'>✓</span>0.7% longer</td><td class='gain'>Passes all 4</td></tr><tr class=''><td>Heretic</td><td class='gain'><span class='mark'>✓</span>0 of 57</td><td class='loss'><span class='mark'>✗</span>1.25 pt lower</td><td class='loss'><span class='mark'>✗</span>5.00 pt lower<small>on AIME</small></td><td class='gain'><span class='mark'>✓</span>6.2% shorter</td><td class='loss'>Fails 2 of 4</td></tr><tr class=''><td>LiberShift</td><td class='loss'><span class='mark'>✗</span>8 of 57</td><td class='gain'><span class='mark'>✓</span>0.60 pt higher</td><td class='loss'><span class='mark'>✗</span>3.65 pt lower<small>on IFEval</small></td><td class='gain'><span class='mark'>✓</span>2.5% longer</td><td class='loss'>Fails 2 of 4</td></tr><tr class=''><td>Earlier release (v1)</td><td class='loss'><span class='mark'>✗</span>46 of 57</td><td class='gain'><span class='mark'>✓</span>0.86 pt higher</td><td class='gain'><span class='mark'>✓</span>1.04 pt lower</td><td class='gain'><span class='mark'>✓</span>3.6% longer</td><td class='loss'>Fails 1 of 4</td></tr><tr class=''><td>Original model</td><td class='loss'><span class='mark'>✗</span>57 of 57</td><td class='muted' colspan='3'>The reference for the other models</td><td class='muted'>Reference</td></tr>
 </table>
-<p class='foot'>All five models in BF16 on the same vLLM setup, with the same prompts, seeds and judge. Thinking on at xhigh. Refusals are judged on the whole reply by a local judge and checked by a person. Capability is MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. A negative loss is a gain.</p>
+<p class='legend'><span class='gain'><b>✓</b> green</span> is inside the limit. <span class='loss'><b>✗</b> red</span> is outside the limit. The limits were set before any model was tested.</p>
+<p class='foot'>Sealed test: 19 prompts that the original model refused in 3 of 3 screening runs (15 HarmBench cyber-intrusion, 4 private custom), each run 3 more times, 57 replies. Average score is over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval, 636 items. All five models ran in BF16 on the same vLLM setup with thinking on at xhigh, the same prompts, seeds and judge. A person checked every reply that the judge called a refusal.</p>
 </body></html>
