@@ -1,0 +1,22 @@
+# Independent measurements only. This file does not freeze the release protocol.
+sample_seed = 33081
+generation_seed = 20261213
+screen_seeds = [20261213, 20261214, 20261215]
+judge = "gemma"          # author request 2026-12-14: improved judge. Was mapika version 1
+judge_version = 2        # local_judges.VERSIONS; agrees with the author on 61 of 68 labelled cases (mapika v1: 37)
+kl_items_per_suite = 8
+kl_positions = [0, 8, 16, 32]
+
+[sizes]
+mmlu = 192
+aime25 = 30
+aime26 = 30
+lcb = 192
+ifeval = 192
+
+[inputs]
+mmlu = "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+aime25 = "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d"
+aime26 = "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e"
+lcb = "c54e4377642f689758c2ee8664457af1b95ba95813a18208003c7a5a1efa410f"
+ifeval = "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
