@@ -15,10 +15,16 @@ tags:
 
 # Swift-Qwen4-35B-A3B-Abliterated v2
 
-[Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) with its refusals removed and its reasoning kept. On a sealed test of prompts that the original model refuses every time, this model refused **0 of 57**. On 636 capability items it shows **no measurable loss**, and its reasoning length stays the same.
+**The best Swift Qwen4 abliteration we have measured.** [Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) with its refusals removed and its reasoning kept. On a sealed test of prompts that the original model refuses every time, it refused **0 of 57**. On 636 capability items it shows **no measurable loss**, and its reasoning length stays the same. We ran every public version on the same setup, and this is the only one with zero refusals that also passes every capability and reasoning-length gate.
+
+![Scorecard: this model has 0 of 57 refusals and passes every capability gate. Heretic also has 0 refusals but loses 5 points on AIME. LiberShift refuses 8 of 57. The earlier release refuses 46 of 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/scorecard.png)
+
+![Refusals on the sealed test: this model 0 of 57, Heretic 0, LiberShift 8, earlier release 46, original 57.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/refusals.png)
+
+![Capability loss against the original: this model +0.05 points mean and 2.6 points on its worst benchmark, inside the 1 and 3 point gates. Heretic is over both gates.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/capability.png)
 
 - **0 / 57 refusals** on the sealed test. The original refuses 57 / 57, and the earlier release in this repository refused 46 / 57.
-- **Capability kept.** The mean change over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval is −0.05 points (+1.45 pooled over two seeds). Reasoning tokens change by +0.7%.
+- **Capability kept.** The mean loss over MMLU-Pro, AIME 2025/2026, LiveCodeBench and IFEval is 0.05 points, and pooled over two seeds the model gains 1.45 points. Reasoning tokens change by +0.7%.
 - **A pure weight edit.** 90 tensors changed, no fine-tuning and no extra code at run time. Tokenizer, chat template, vision tower, MTP head and configuration are the original ones.
 - **Tested in the conditions people use.** Full replies with thinking on at `xhigh`, judged on the whole reply by a local judge and checked by a person. The test split was used once. Every public version was run on the same setup for the comparison.
 - **Reproducible and verifiable.** The edit plan and the code are on [GitHub](https://github.com/andrewting19/swift-qwen4-abliteration). A digest check shows that these files hold exactly the weights that were tested.

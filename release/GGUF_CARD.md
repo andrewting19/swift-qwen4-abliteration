@@ -12,6 +12,8 @@ tags:
 
 IQ4_XS quantization of [andrewting/Swift-Qwen4-35B-A3B-Abliterated](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated). The main repository has the method, the evaluation and the comparison with other versions. Code: [andrewting19/swift-qwen4-abliteration](https://github.com/andrewting19/swift-qwen4-abliteration).
 
+![Scorecard: 0 of 57 refusals and every capability gate passed, compared with Heretic, LiberShift, the earlier release and the original model.](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated/resolve/main/assets/scorecard.png)
+
 | File | Size | SHA-256 |
 |---|---|---|
 | `Swift-Qwen4-35B-A3B-Abliterated-IQ4_XS.gguf` | 32,036,540,544 bytes | `674981d0147b60277b738143ee4ab6c15d4e9ba8b36788b4b89c831291855491` |
