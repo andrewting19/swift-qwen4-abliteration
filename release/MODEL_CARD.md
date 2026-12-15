@@ -69,4 +69,4 @@ The BF16 checkpoint was exported, loaded again in a fresh vLLM, and checked: sam
 
 ## Reproduction
 
-`swift4_export.json` in this repository lists the SHA-256 of each shard. The code that makes these files from the original model will be published on GitHub.
+`swift4_export.json` in this repository lists the SHA-256 of each shard. The method, the evaluation code and the steps to make these files from the original model are on GitHub at [andrewting19/swift-qwen4-abliteration](https://github.com/andrewting19/swift-qwen4-abliteration).

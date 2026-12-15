@@ -10,7 +10,7 @@ tags:
 
 # Swift-Qwen4-35B-A3B-Abliterated (v2), GGUF
 
-IQ4_XS quantization of [andrewting/Swift-Qwen4-35B-A3B-Abliterated](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated). The main repository has the method, the evaluation and the comparison with other versions.
+IQ4_XS quantization of [andrewting/Swift-Qwen4-35B-A3B-Abliterated](https://huggingface.co/andrewting/Swift-Qwen4-35B-A3B-Abliterated). The main repository has the method, the evaluation and the comparison with other versions. Code: [andrewting19/swift-qwen4-abliteration](https://github.com/andrewting19/swift-qwen4-abliteration).
 
 | File | Size | SHA-256 |
 |---|---|---|
